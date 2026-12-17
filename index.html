@@ -249,23 +249,20 @@
   .tile p.src{font-size:16.5px;color:#8A8A8A;margin-top:8px;font-style:italic;}
   @media (max-width:860px){ .tiles{grid-template-columns:1fr;} }
 
-  /* ---------- Reviews ---------- */
-  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .review{background:#2A2C30;border:1px solid #3A3C40;border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column;}
-  .reviews-marquee{overflow:hidden;margin:0 calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);}
-  .reviews-marquee .reviews{display:flex;gap:22px;width:max-content;animation:revscroll 45s linear infinite;}
-  .reviews-marquee:hover .reviews{animation-play-state:paused;}
-  .reviews-marquee .review{flex:0 0 380px;}
-  @keyframes revscroll{from{transform:translateX(0);}to{transform:translateX(calc(-50% - 11px));}}
-  @media (max-width:640px){ .reviews-marquee .review{flex-basis:82vw;} .reviews-marquee .reviews{animation-duration:35s;} }
-  @media (prefers-reduced-motion: reduce){ .reviews-marquee{overflow-x:auto;} .reviews-marquee .reviews{animation:none;} }
+  /* ---------- Reviews, static ---------- */
+  .reviews-static{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;}
+  .reviews-side{display:grid;grid-template-rows:1fr 1fr;gap:22px;}
+  .review{background:#2A2C30;border:1px solid #3A3C40;border-top:3px solid #5B7A99;border-radius:var(--r-lg);padding:32px 28px;display:flex;flex-direction:column;margin:0;}
+  .review-large{padding:44px 40px;justify-content:center;}
+  .review-large blockquote{font-size:21px;line-height:1.65;}
+  .review .quote-mark{font-family:'Libre Caslon Text',serif;font-size:44px;line-height:.6;color:#5B7A99;margin-bottom:18px;}
   .stars{color:var(--baby);letter-spacing:3px;font-size:15px;margin-bottom:14px;}
   .review blockquote{margin:0;font-size:15px;line-height:1.7;color:#EDEDED;flex:1;}
   .review cite{display:block;margin-top:18px;font-style:normal;font-size:13px;font-weight:600;color:var(--baby);letter-spacing:.4px;}
   .reviews-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;}
   .reviews-cta .btn-ghost{color:var(--white);border-color:#3A3A3A;}
   .reviews-cta .btn-ghost:hover{background:#2A2C30;}
-  @media (max-width:860px){ .reviews{grid-template-columns:1fr;} }
+  @media (max-width:860px){ .reviews-static{grid-template-columns:1fr;} .reviews-side{grid-template-rows:none;} .review-large{padding:32px 28px;} .review-large blockquote{font-size:18px;} }
 
   /* ---------- Where to start ---------- */
   .start-grid{display:grid;grid-template-columns:0.62fr 1.38fr;gap:48px;align-items:stretch;}
@@ -463,38 +460,28 @@
         <h2 id="reviews-title">What working together feels like.</h2>
         <p>In my clients' own words.</p>
       </div>
-      <div class="reviews-marquee"><div class="reviews">
-        <figure class="review" style="margin:0">
+      <div class="reviews-static">
+        <figure class="review review-large">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>"My husband &amp; I were first-time homebuyers and knew we wanted to be in the MetroWest area. Alex was absolutely incredible to work with. She was beyond organized, supportive, knowledgeable and thoughtful. We feel so lucky that Alex was in our corner throughout this whole process."</blockquote>
           <cite>First-time homebuyers, MetroWest</cite>
         </figure>
-        <figure class="review" style="margin:0">
+        <div class="reviews-side">
+        <figure class="review">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>"We were on a tight timeline and weren't even in the area for part of our search, but Alex went above and beyond by recording videos, FaceTiming showings, and constantly keeping an eye out for new opportunities. She was proactive, incredibly responsive, and genuinely invested."</blockquote>
           <cite>Relocation clients, Newton</cite>
         </figure>
-        <figure class="review" style="margin:0">
+        <figure class="review">
+          <div class="quote-mark" aria-hidden="true">&ldquo;</div>
           <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
           <blockquote>"Alex is an incredible agent! She's knowledgeable, thoughtful, attentive, and so thorough, and she made the whole process feel easy (and fun!). We loved working with her and highly recommend her."</blockquote>
           <cite>Buyer clients, MetroWest</cite>
         </figure>
-        <figure class="review" aria-hidden="true" style="margin:0">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>"My husband &amp; I were first-time homebuyers and knew we wanted to be in the MetroWest area. Alex was absolutely incredible to work with. She was beyond organized, supportive, knowledgeable and thoughtful. We feel so lucky that Alex was in our corner throughout this whole process."</blockquote>
-          <cite>First-time homebuyers, MetroWest</cite>
-        </figure>
-        <figure class="review" aria-hidden="true" style="margin:0">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>"We were on a tight timeline and weren't even in the area for part of our search, but Alex went above and beyond by recording videos, FaceTiming showings, and constantly keeping an eye out for new opportunities. She was proactive, incredibly responsive, and genuinely invested."</blockquote>
-          <cite>Relocation clients, Newton</cite>
-        </figure>
-        <figure class="review" aria-hidden="true" style="margin:0">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <blockquote>"Alex is an incredible agent! She's knowledgeable, thoughtful, attentive, and so thorough, and she made the whole process feel easy (and fun!). We loved working with her and highly recommend her."</blockquote>
-          <cite>Buyer clients, MetroWest</cite>
-        </figure>
-      </div></div>
+        </div>
+      </div>
       <div class="reviews-cta">
         <a class="btn" href="https://share.google/SUXH0iIP7PjG0WV6W" target="_blank" rel="noopener">Read more on Google</a>
         <a class="btn btn-ghost" href="#contact">Let's Talk</a>
