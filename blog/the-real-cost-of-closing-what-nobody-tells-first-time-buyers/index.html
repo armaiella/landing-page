@@ -40,9 +40,9 @@ h1,h2,h3{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;color:var
 .layout{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:start}
 .author{background:var(--porcelain);padding:28px;text-align:center;border-radius:var(--r-md)}
 .author .author-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;display:block;margin-bottom:18px;border-radius:var(--r-md)}
-.subscribe{background:var(--black);color:#fff;padding:56px 0}.subscribe h2{color:#fff;font-size:38px}
-.subscribe form{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.subscribe input{flex:1;min-width:240px;padding:16px;border-radius:10px;border:0;font:inherit}
-.note{font-size:13px;color:#D8DEE6}.note a{color:var(--baby);text-decoration:underline}
+
+
+
 footer{border-top:1px solid var(--line);padding:44px 0 32px}.foot-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;margin-bottom:22px}
 .legal{font-size:12px;color:var(--muted);line-height:1.6}
 .post-hero{padding:56px 0 30px}.post-hero h1{font-size:50px;max-width:900px}.post-hero img{margin-top:32px;height:480px;width:100%;object-fit:cover}
@@ -130,17 +130,186 @@ Follow <a href="https://www.instagram.com/alexmaiella.realestate/" target="_blan
 <aside class="author"><img class="author-photo" src="/about.jpg" alt="Alex Maiella, Holliston REALTOR with the Donahue Maley Burns Team at Compass" loading="lazy">
 <span class="eyebrow">Hello</span><h2 style="font-size:30px">I am Alex Maiella</h2>
 <p class="excerpt">Holliston based REALTOR® with the Donahue Maley Burns Team at Compass, serving Framingham, Holliston, Hopkinton, Natick, Medway, Millis, and Wellesley.</p>
-<p><a class="btn" href="/blog/#subscribe">Subscribe to new posts</a></p>
+<p><button class="btn" type="button" data-amq-open>Find your next step</button></p>
 <p class="excerpt"><a href="tel:+18572457604">857 245 7604</a><br><a href="mailto:Alex.maiella@compass.com">Alex.maiella@compass.com</a></p></aside>
 </div></article></main>
-<section class="subscribe" id="subscribe"><div class="wrap">
-<span class="eyebrow" style="color:var(--baby)">Subscribe</span>
-<h2>Get new MetroWest posts by email</h2>
-<p class="note">Get new posts by email. Email signup is being set up, so for now the button below opens a prefilled email to Alex. Unsubscribe at any time by replying to an alert email.</p>
-<p><a class="btn btn-light" href="mailto:Alex.maiella@compass.com?subject=Subscribe%20to%20Your%20Guide%20to%20MetroWest&body=Hi%20Alex%2C%0A%0APlease%20add%20me%20to%20email%20alerts%20for%20Your%20Guide%20to%20MetroWest.%0A%0AName%3A%0APreferred%20email%3A%0AI%20prefer%3A%20new%20post%20alerts%20%2F%20weekly%20roundup%20(delete%20one)%0A%0AThank%20you.">Subscribe by email</a></p>
-<p class="note">The email button opens a message to Alex.maiella@compass.com. Tell us whether you prefer new post alerts or a weekly roundup. Your address will only be used for blog alerts.</p>
-</div></section><footer><div class="wrap">
+<footer><div class="wrap">
 <nav class="foot-links" aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/#reviews">Reviews</a><a href="/#transactions">Transactions</a><a href="mailto:Alex.maiella@compass.com">Contact</a><a href="https://www.instagram.com/alexmaiella.realestate/" target="_blank" rel="noopener">@alexmaiella.realestate</a></nav>
 <p class="legal">Alex Maiella, REALTOR®, Donahue Maley Burns Team at Compass. Text or call <a href="tel:+18572457604">857 245 7604</a>. Email <a href="mailto:Alex.maiella@compass.com">Alex.maiella@compass.com</a>.</p>
 <p class="legal">© 2026 Alex Maiella. General information only. This blog is not legal, financial, tax or mortgage advice. Equal Housing Opportunity.</p>
-</div></footer></body></html>
+</div></footer>
+<!-- Find your next step pop up -->
+<style>
+.amq-overlay{position:fixed;inset:0;z-index:1000;background:rgba(17,17,17,.52);display:flex;align-items:center;justify-content:center;padding:20px}
+.amq-overlay[hidden]{display:none}
+.amq-panel{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#1F1F1F;border-radius:18px;padding:34px 34px 28px;box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Montserrat',system-ui,sans-serif}
+.amq-panel:before{content:"";position:absolute;left:0;right:0;top:0;height:7px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#5C4033 0 20%,#5B7A99 20% 40%,#1B2A4A 40% 60%,#9A8B7F 60% 80%,#A89F96 80% 100%)}
+.amq-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border:1px solid rgba(17,17,17,.14);border-radius:999px;background:#F4F6F9;color:#111;font-size:24px;line-height:1;cursor:pointer;font-family:inherit}
+.amq-close:hover,.amq-close:focus-visible{background:#CFE3F2;outline:2px solid #1B2A4A;outline-offset:2px}
+.amq-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#5B7A99;margin:4px 48px 10px 0}
+.amq-title{font-family:'Libre Caslon Text',Georgia,serif;font-size:34px;font-weight:400;line-height:1.15;color:#111;margin:0 42px 12px 0}
+.amq-text{font-size:15px;line-height:1.65;color:#5E5E5E;margin:0 0 22px}
+.amq-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.amq-option,.amq-result-link{appearance:none;border:1px solid rgba(17,17,17,.16);background:#F4F6F9;color:#111;border-radius:12px;padding:16px 15px;font:600 15px/1.35 'Montserrat',system-ui,sans-serif;text-align:left;cursor:pointer;text-decoration:none;display:block}
+.amq-option:hover,.amq-option:focus-visible,.amq-result-link:hover,.amq-result-link:focus-visible{background:#CFE3F2;border-color:#5B7A99;outline:none}
+.amq-result-links{display:grid;gap:12px}
+.amq-result-link.primary{background:#111;color:#fff;border-color:#111;text-align:center}
+.amq-result-link.primary:hover,.amq-result-link.primary:focus-visible{background:#1B2A4A}
+.amq-result-link.secondary{text-align:center;background:#fff}
+.amq-talk{display:block;text-align:center;margin-top:16px;color:#3E5F8A;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.amq-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(17,17,17,.10)}
+.amq-back{border:0;background:none;color:#5E5E5E;font:600 13px 'Montserrat',system-ui,sans-serif;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.amq-back[hidden]{visibility:hidden}
+.amq-progress{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#8A7D6F}
+.amq-note{font-size:12px;color:#8A7D6F;margin:14px 0 0;text-align:center}
+@media(max-width:640px){.amq-overlay{align-items:flex-end;padding:0}.amq-panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:30px 22px 24px}.amq-panel:before{border-radius:20px 20px 0 0}.amq-title{font-size:30px}.amq-options{grid-template-columns:1fr}.amq-option{padding:15px}}
+</style>
+<div class="amq-overlay" id="amq-overlay" hidden>
+  <div class="amq-panel" role="dialog" aria-modal="true" aria-labelledby="amq-title" aria-describedby="amq-text">
+    <button class="amq-close" type="button" id="amq-close" aria-label="Close Find your next step">&times;</button>
+    <p class="amq-eyebrow">Find your next step</p>
+    <h2 class="amq-title" id="amq-title">What are you here for?</h2>
+    <p class="amq-text" id="amq-text">Answer a few quick clicks and we will point you to the most useful part of the site. No email needed.</p>
+    <div id="amq-body"></div>
+    <div class="amq-foot">
+      <button class="amq-back" type="button" id="amq-back" hidden>Back</button>
+      <span class="amq-progress" id="amq-progress">Step 1 of 3</span>
+    </div>
+    <p class="amq-note">Your answers stay in this browser tab and are not sent anywhere.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var overlay=document.getElementById('amq-overlay');
+  if(!overlay||overlay.dataset.ready)return;
+  overlay.dataset.ready='1';
+  var panel=overlay.querySelector('.amq-panel'),title=document.getElementById('amq-title'),text=document.getElementById('amq-text'),body=document.getElementById('amq-body'),back=document.getElementById('amq-back'),progress=document.getElementById('amq-progress'),closeBtn=document.getElementById('amq-close');
+  var KEY='amq-popup-v1-dismissed-at',SESSION='amq-popup-v1-shown',WEEK=7*24*60*60*1000;
+  var state={},history=[],lastFocus=null,autoTimer=null;
+  var towns=['Framingham','Holliston','Hopkinton','Natick','Medway','Millis','Wellesley','Not sure yet'];
+  var topics={'market-updates':'Market updates','life-in-metrowest':'Life in MetroWest','home-buying':'Home buying tips','home-selling':'Home selling tips'};
+  function suppressed(){
+    try{
+      if(sessionStorage.getItem(SESSION))return true;
+      var t=Number(localStorage.getItem(KEY)||0);
+      return t&&Date.now()-t<WEEK;
+    }catch(e){return false;}
+  }
+  function markShown(){try{sessionStorage.setItem(SESSION,'1');}catch(e){}}
+  function markDismissed(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}
+  function focusables(){return Array.prototype.slice.call(panel.querySelectorAll('a[href],button:not([disabled])')).filter(function(el){return el.offsetParent!==null;});}
+  function open(manual){
+    if(!overlay.hidden)return;
+    if(!manual&&suppressed())return;
+    lastFocus=document.activeElement;
+    state={};history=[];render('intent',false);
+    overlay.hidden=false;document.body.style.overflow='hidden';markShown();
+    window.setTimeout(function(){var f=focusables();if(f.length)f[1]&&f[1].focus();},30);
+  }
+  function close(){
+    if(overlay.hidden)return;
+    overlay.hidden=true;document.body.style.overflow='';markDismissed();
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function options(list,onPick){
+    body.innerHTML='';
+    var wrap=document.createElement('div');wrap.className='amq-options';
+    list.forEach(function(item){
+      var b=document.createElement('button');b.type='button';b.className='amq-option';b.textContent=item.label;
+      b.addEventListener('click',function(){onPick(item.value);});wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  }
+  function go(step){history.push(step.current);render(step.next,true);}
+  function render(step,focusFirst){
+    back.hidden=history.length===0;
+    if(step==='intent'){
+      progress.textContent='Step 1 of 3';title.textContent='What are you here for?';
+      text.textContent='Answer a few quick clicks and we will point you to the most useful part of the site. No email needed.';
+      options([
+        {label:'I am buying',value:'buying'},{label:'I am selling',value:'selling'},
+        {label:'I am just browsing MetroWest',value:'browsing'},{label:'See what is happening locally',value:'local'}
+      ],function(v){state.intent=v;history.push('intent');render((v==='buying'||v==='selling')?'town':'interest',true);});
+    }else if(step==='town'){
+      progress.textContent='Step 2 of 3';title.textContent='Which town are you focused on?';
+      text.textContent='Pick the town you are thinking about most. Not sure yet is a perfectly good answer.';
+      options(towns.map(function(t){return{label:t,value:t};}),function(v){state.town=v;history.push('town');render('timing',true);});
+    }else if(step==='timing'){
+      progress.textContent='Step 3 of 3';title.textContent='When are you thinking?';
+      text.textContent='This just helps choose a sensible first read. There is no pressure and no sign up.';
+      options([
+        {label:'In the next 3 months',value:'in the next 3 months'},{label:'This spring',value:'this spring'},
+        {label:'Later this year',value:'later this year'},{label:'Just researching',value:'just researching'}
+      ],function(v){state.timing=v;history.push('timing');render('result',true);});
+    }else if(step==='interest'){
+      progress.textContent='Step 2 of 2';title.textContent='What sounds good?';
+      text.textContent=state.intent==='local'?'Start with local life, or jump to the topic that fits you best.':'Pick a topic and we will take you straight there.';
+      options(Object.keys(topics).map(function(k){return{label:topics[k],value:k};}),function(v){state.topic=v;history.push('interest');render('result',true);});
+    }else if(step==='result'){
+      progress.textContent='Your next step';renderResult();
+    }
+    if(focusFirst){var f=focusables();if(f.length>1)f[1].focus();}
+  }
+  function link(label,href,cls,external){
+    var a=document.createElement('a');a.className='amq-result-link '+(cls||'secondary');a.textContent=label;a.href=href;
+    if(external){a.target='_blank';a.rel='noopener';}
+    a.addEventListener('click',function(){markDismissed();});
+    return a;
+  }
+  function renderResult(){
+    body.innerHTML='';
+    var wrap=document.createElement('div');wrap.className='amq-result-links';
+    var town=state.town&&state.town!=='Not sure yet'?state.town:'MetroWest';
+    if(state.intent==='selling'){
+      title.textContent='Selling in '+town+' '+state.timing;
+      text.textContent='Start with the selling guides, then get a sense of value before you decide on timing.';
+      wrap.appendChild(link('Read Home Selling posts','/blog/?topic=home-selling','primary'));
+      wrap.appendChild(link('Get a home value estimate','https://donahuemaleyburns.com/home-valuation','secondary',true));
+    }else if(state.intent==='buying'){
+      title.textContent='Buying in '+town+' '+state.timing;
+      text.textContent='Start with the buying guides, then check the latest market updates for context.';
+      wrap.appendChild(link('Read Home Buying posts','/blog/?topic=home-buying','primary'));
+      wrap.appendChild(link('See market updates','/blog/?topic=market-updates','secondary'));
+    }else{
+      var topic=state.topic||'life-in-metrowest';
+      title.textContent=state.intent==='local'?'See what is happening locally':'Browse '+topics[topic].toLowerCase();
+      text.textContent='Here is a good place to start, plus the full guide if you want to wander.';
+      wrap.appendChild(link('Browse '+topics[topic],'/blog/?topic='+topic,'primary'));
+      wrap.appendChild(link(state.intent==='local'?'Your Guide to MetroWest':'Search the blog','/blog/#archive','secondary'));
+    }
+    body.appendChild(wrap);
+    var talk=document.createElement('a');talk.className='amq-talk';talk.textContent='Talk to Alex';
+    talk.href='mailto:Alex.maiella@compass.com?subject=MetroWest%20question%20from%20alexmaiella.com';
+    talk.addEventListener('click',function(){markDismissed();});
+    body.appendChild(talk);
+  }
+  back.addEventListener('click',function(){var prev=history.pop();if(prev)render(prev,true);});
+  closeBtn.addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.addEventListener('keydown',function(e){
+    if(overlay.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key!=='Tab')return;
+    var f=focusables();if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  document.querySelectorAll('[data-amq-open]').forEach(function(el){
+    el.addEventListener('click',function(e){e.preventDefault();open(true);});
+  });
+  if(!suppressed()){
+    autoTimer=window.setTimeout(function(){open(false);},25000);
+    var onScroll=function(){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      if(max>0&&window.scrollY/max>=0.55){
+        window.removeEventListener('scroll',onScroll);
+        if(autoTimer)window.clearTimeout(autoTimer);
+        open(false);
+      }
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
+})();
+</script>
+</body></html>
