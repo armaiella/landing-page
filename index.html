@@ -269,6 +269,19 @@
   .reviews-cta .btn-ghost:hover{background:#2A2C30;}
   /* Next section peeks over the reviews band, same pattern */
   .band-peek{position:relative;z-index:3;margin-top:-36px;border-radius:28px 28px 0 0;background:var(--white);box-shadow:0 -18px 40px rgba(31,33,36,.14);padding-top:76px;}
+  /* Peek transition on every remaining homepage section. Each section
+     overlaps the one before it, so the next section previews as you
+     scroll. Band bottom padding (96px) is larger than the 32px overlap,
+     so no content is covered. Backgrounds already alternate white,
+     linen and black, so each rounded edge reads without tint changes. */
+  .peek{position:relative;margin-top:-32px;border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(31,33,36,.12);}
+  main > section:nth-of-type(4){z-index:4;} /* Where to start over guide */
+  main > section:nth-of-type(5){z-index:5;} /* About over where to start */
+  main > section:nth-of-type(6){z-index:6;} /* Transactions over about */
+  main > section:nth-of-type(7){z-index:7;} /* Contact over transactions */
+  footer.peek{z-index:8;padding-top:76px;} /* Footer over contact */
+  #transactions,#contact{scroll-margin-top:96px;}
+  @media (max-width:860px){ .peek{margin-top:-20px;border-radius:20px 20px 0 0;} footer.peek{padding-top:56px;} }
   @media (max-width:980px){ .reviews-static{grid-template-columns:1fr;max-width:640px;margin:0 auto;} .reviews-cta{max-width:640px;margin-left:auto;margin-right:auto;} }
   @media (max-width:860px){ .hero{padding-bottom:88px;} #reviews{margin-top:-24px;border-radius:20px 20px 0 0;padding:48px 0 76px;} #reviews .wrap{padding:0 18px;} .band-peek{margin-top:-24px;border-radius:20px 20px 0 0;padding-top:60px;} .reviews-static{gap:16px;} .review{padding:24px 22px;} .review blockquote{font-size:15.5px;} }
 
@@ -524,7 +537,7 @@
   </section>
 
   <!-- Where to start -->
-  <section class="band linen" aria-labelledby="start-title">
+  <section class="band linen peek" aria-labelledby="start-title">
     <div class="wrap start-grid">
       <div class="start-copy">
         <h2 id="start-title">Buying or<br>selling a home<br>is a milestone.<br>It should feel<br><em class="accent">organized</em>, not<br>overwhelming.</h2>
@@ -552,7 +565,7 @@
   </section>
 
   <!-- About -->
-  <section class="band" aria-labelledby="about-title">
+  <section class="band peek" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <div>
         <span class="eyebrow">About Alex</span>
@@ -569,7 +582,7 @@
   </section>
 
   <!-- Transactions -->
-  <section class="band linen" id="transactions" aria-labelledby="tx-title">
+  <section class="band linen peek" id="transactions" aria-labelledby="tx-title">
     <div class="wrap">
       <div class="band-head">
         <span class="eyebrow">Transactions</span>
@@ -619,7 +632,7 @@
   </section>
 
   <!-- Contact / email capture -->
-  <section class="band contact-band" id="contact" aria-labelledby="contact-title">
+  <section class="band contact-band peek" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div>
         <h2 id="contact-title">Thinking about buying your first home, selling a family home, relocating to MetroWest, MA or downsizing?</h2>
@@ -676,7 +689,7 @@
 
 </main>
 
-<footer>
+<footer class="peek">
   <div class="wrap">
     <div class="foot-grid">
       <nav class="foot-links" aria-label="Footer">
